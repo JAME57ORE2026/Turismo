@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descubre Zipaquirá - La Ciudad de la Sal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .parallax {
+            transition: transform 0.3s ease-out;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .slide-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.8s forwards;
+        }
+        
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-sticky {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .attraction-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <h2 class="text-2xl font-bold text-gradient">Zipaquirá Tours</h2>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-purple-600 transition font-medium">Inicio</a>
+                    <a href="#atracciones" class="text-gray-700 hover:text-purple-600 transition font-medium">Atracciones</a>
+                    <a href="#tours" class="text-gray-700 hover:text-purple-600 transition font-medium">Tours</a>
+                    <a href="#galeria" class="text-gray-700 hover:text-purple-600 transition font-medium">Galería</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-purple-600 transition font-medium">Contacto</a>
+                </div>
+                <a href="#contacto" class="hidden md:block bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all">
+                    Reservar Ahora
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-gradient min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        <div class="absolute inset-0">
+            <div class="absolute top-20 left-20 w-72 h-72 bg-white rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"></div>
+            <div class="absolute top-40 right-20 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
+            <div class="absolute bottom-20 left-40 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 4s;"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto fade-in">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                Descubre la Magia de<br/>
+                <span class="text-yellow-300">Zipaquirá</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-white mb-8 font-light">
+                La Ciudad de la Sal te espera a solo 40 km de Bogotá
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#tours" class="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold text-lg hover:shadow-2xl transition-all transform hover:scale-105">
+                    Explorar Tours
+                </a>
+                <a href="#atracciones" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-purple-600 transition-all">
+                    Ver Atracciones
+                </a>
+            </div>
+            <div class="mt-16 text-white text-sm">
+                <p class="mb-2">⭐ Una de las Siete Maravillas de Colombia</p>
+                <p>📍 2,600 metros sobre el nivel del mar</p>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Sobre Zipaquirá -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="slide-up">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                        La Ciudad <span class="text-gradient">Blanca</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Zipaquirá es un municipio lleno de historia, cultura y belleza natural ubicado en la Sabana de Bogotá. 
+                        Fundada en 1600, esta ciudad ha sido hogar de culturas ancestrales durante más de 12,000 años.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Conocida mundialmente por su impresionante Catedral de Sal, Zipaquirá ofrece una experiencia única 
+                        que combina patrimonio colonial, gastronomía tradicional y maravillas naturales.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl font-bold text-purple-600">180m</div>
+                            <div class="text-sm text-gray-600">Profundidad</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-purple-600">40km</div>
+                            <div class="text-sm text-gray-600">desde Bogotá</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-purple-600">14°C</div>
+                            <div class="text-sm text-gray-600">Temperatura</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl blur opacity-25"></div>
+                    <div class="relative bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl p-8 h-96 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">⛪</div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Catedral de Sal</h3>
+                            <p class="text-gray-600">Una maravilla arquitectónica bajo tierra</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atracciones Principales -->
+    <section id="atracciones" class="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+                    Atracciones <span class="text-gradient">Imperdibles</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Descubre los lugares más emblemáticos de Zipaquirá
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Catedral de Sal -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center">
+                        <span class="text-7xl">⛪</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-gray-900">Catedral de Sal</h3>
+                        <p class="text-gray-600 mb-4">
+                            Maravilla arquitectónica a 180 metros bajo tierra. Una de las Siete Maravillas de Colombia con su impresionante Vía Crucis tallado en sal.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                            9:00 AM - 5:40 PM
+                        </div>
+                        <div class="flex items-center text-sm text-purple-600 font-semibold">
+                            <span>⭐ Incluye Spa de Sal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Centro Histórico -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-48 bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
+                        <span class="text-7xl">🏛️</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-gray-900">Centro Histórico</h3>
+                        <p class="text-gray-600 mb-4">
+                            Calles empedradas y arquitectura colonial del siglo XVIII. Plaza de los Comuneros y más de 20 iglesias patrimoniales.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"/>
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd"/>
+                            </svg>
+                            Tour Gratuito
+                        </div>
+                        <div class="flex items-center text-sm text-orange-600 font-semibold">
+                            <span>📜 Patrimonio Colonial</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Museo Arqueológico -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
+                        <span class="text-7xl">🏺</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-gray-900">Museo Arqueológico</h3>
+                        <p class="text-gray-600 mb-4">
+                            Colección de más de 20 culturas indígenas colombianas con 55 años de historia. Descubre la importancia de la sal en culturas ancestrales.
+                        </p>
+                        <div class="flex items-center text-sm text-green-600 font-semibold">
+                            <span>🏛️ Visitas Guiadas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parque de la Sal -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center">
+                        <span class="text-7xl">🎢</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-gray-900">Parque de la Sal</h3>
+                        <p class="text-gray-600 mb-4">
+                            Complemento perfecto a la Catedral de Sal con actividades culturales, recreativas y de aventura en un entorno natural único.
+                        </p>
+                        <div class="flex items-center text-sm text-blue-600 font-semibold">
+                            <span>👨‍👩‍👧‍👦 Ideal para Familias</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reserva Forestal -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-48 bg-gradient-to-br from-teal-500 to-green-600 flex items-center justify-center">
+                        <span class="text-7xl">🌲</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-gray-900">Reserva Don Benito</h3>
+                        <p class="text-gray-600 mb-4">
+                            Más de 850 hectáreas de naturaleza pura. Ecoturismo, senderismo y tranquilidad en el inicio del ciclo vital del agua.
+                        </p>
+                        <div class="flex items-center text-sm text-teal-600 font-semibold">
+                            <span>🌿 Ecoturismo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gastronomía -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-48 bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center">
+                        <span class="text-7xl">🍲</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-gray-900">Ruta Gastronómica</h3>
+                        <p class="text-gray-600 mb-4">
+                            Deléitate con ajiaco, sancocho de gallina, pan de yuca y arepas tradicionales. Tours gastronómicos disponibles.
+                        </p>
+                        <div class="flex items-center text-sm text-red-600 font-semibold">
+                            <span>🍴 Sabores Auténticos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paquetes Turísticos -->
+    <section id="tours" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+                    Nuestros <span class="text-gradient">Paquetes</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Elige la experiencia perfecta para ti
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Tour Básico -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl border-2 border-gray-200 hover:border-purple-500 transition-all">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-8 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Tour Esencial</h3>
+                        <div class="text-4xl font-bold mb-2">$120,000</div>
+                        <div class="text-sm opacity-90">COP por persona</div>
+                    </div>
+                    <div class="p-8">
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Entrada a Catedral de Sal</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Tour guiado Centro Histórico</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Transporte desde Bogotá</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Duración: Medio día</span>
+                            </li>
+                        </ul>
+                        <button class="w-full bg-blue-600 text-white py-3 rounded-full font-semibold hover:bg-blue-700 transition">
+                            Reservar Ahora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tour Premium -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-2xl border-4 border-purple-500 transform scale-105 relative">
+                    <div class="absolute top-0 right-0 bg-yellow-400 text-gray-900 px-4 py-1 rounded-bl-lg font-bold text-sm">
+                        MÁS POPULAR
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-600 to-pink-600 text-white p-8 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Tour Premium</h3>
+                        <div class="text-4xl font-bold mb-2">$200,000</div>
+                        <div class="text-sm opacity-90">COP por persona</div>
+                    </div>
+                    <div class="p-8">
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Todo lo del Tour Esencial</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Experiencia Spa de Sal</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Almuerzo típico incluido</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Museo Arqueológico</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Duración: Día completo</span>
+                            </li>
+                        </ul>
+                        <button class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-full font-semibold hover:shadow-lg transition">
+                            Reservar Ahora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tour VIP -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl border-2 border-gray-200 hover:border-yellow-500 transition-all">
+                    <div class="bg-gradient-to-br from-yellow-500 to-orange-600 text-white p-8 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Tour VIP</h3>
+                        <div class="text-4xl font-bold mb-2">$350,000</div>
+                        <div class="text-sm opacity-90">COP por persona</div>
+                    </div>
+                    <div class="p-8">
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Todo lo del Tour Premium</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Transporte privado</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Laguna de Guatavita</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Guía privado exclusivo</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Fotografía profesional</span>
+                            </li>
+                        </ul>
+                        <button class="w-full bg-gradient-to-r from-yellow-500 to-orange-600 text-white py-3 rounded-full font-semibold hover:shadow-lg transition">
+                            Reservar Ahora
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+                    Momentos <span class="text-gradient">Inolvidables</span>
+                </h2>
+                <p class="text-xl text-gray-600">Una experiencia visual única</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="relative overflow-hidden rounded-2xl h-64 bg-gradient-to-br from-purple-400 to-purple-600 card-hover">
+                    <div class="absolute inset-0 flex items-center justify-center text-white text-6xl">⛪</div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                        <p class="text-white font-semibold">Catedral de Sal</p>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-2xl h-64 bg-gradient-to-br from-amber-400 to-orange-600 card-hover">
+                    <div class="absolute inset-0 flex items-center justify-center text-white text-6xl">🏛️</div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                        <p class="text-white font-semibold">Plaza Principal</p>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-2xl h-64 bg-gradient-to-br from-green-400 to-emerald-600 card-hover">
+                    <div class="absolute inset-0 flex items-center justify-center text-white text-6xl">🌲</div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                        <p class="text-white font-semibold">Reserva Natural</p>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-2xl h-64 bg-gradient-to-br from-blue-400 to-cyan-600 card-hover">
+                    <div class="absolute inset-0 flex items-center justify-center text-white text-6xl">💎</div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                        <p class="text-white font-semibold">Mina de Sal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+                    Lo que Dicen <span class="text-gradient">Nuestros Viajeros</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-xl">M</div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-900">María González</h4>
+                            <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Una experiencia inolvidable. La Catedral de Sal es simplemente impresionante. El guía fue muy profesional y conocedor de la historia."</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-full flex items-center justify-center text-white font-bold text-xl">J</div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-900">Juan Martínez</h4>
+                            <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Perfecto para ir en familia. Mis hijos quedaron fascinados con toda la experiencia. Súper recomendado el tour completo."</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-600 to-emerald-600 rounded-full flex items-center justify-center text-white font-bold text-xl">A</div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-900">Ana Silva</h4>
+                            <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"El mejor tour que he tomado. La comida típica estaba deliciosa y el centro histórico es precioso. Vale totalmente la pena."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-20 bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-white">
+                    ¿Listo para la Aventura?
+                </h2>
+                <p class="text-xl text-white opacity-90">
+                    Reserva ahora y vive una experiencia única
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12">
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Nombre Completo</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition" placeholder="Tu nombre">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition" placeholder="tu@email.com">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Teléfono</label>
+                            <input type="tel" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition" placeholder="+57 300 000 0000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Fecha Preferida</label>
+                            <input type="date" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Paquete de Interés</label>
+                        <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition">
+                            <option>Tour Esencial</option>
+                            <option>Tour Premium</option>
+                            <option>Tour VIP</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Número de Personas</label>
+                        <input type="number" min="1" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition" placeholder="1">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Mensaje Adicional</label>
+                        <textarea rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition" placeholder="¿Tienes alguna solicitud especial?"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-full font-bold text-lg hover:shadow-2xl transition-all transform hover:scale-105">
+                        Solicitar Reserva
+                    </button>
+                </form>
+
+                <div class="mt-8 pt-8 border-t border-gray-200">
+                    <div class="grid md:grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl mb-2">📞</div>
+                            <p class="font-semibold text-gray-900">Teléfono</p>
+                            <p class="text-gray-600">+57 300 123 4567</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl mb-2">✉️</div>
+                            <p class="font-semibold text-gray-900">Email</p>
+                            <p class="text-gray-600">info@zipaquiratours.com</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl mb-2">📍</div>
+                            <p class="font-semibold text-gray-900">Ubicación</p>
+                            <p class="text-gray-600">Zipaquirá, Cundinamarca</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-gradient mb-4">Zipaquirá Tours</h3>
+                    <p class="text-gray-400">Descubre la magia de la Ciuda
